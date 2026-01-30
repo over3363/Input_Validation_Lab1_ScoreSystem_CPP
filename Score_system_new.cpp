@@ -23,11 +23,10 @@ int main()
   cout << "\n---------------------------------------\n";
   cout << "Welcome to the scoring system!" <<endl;
   cout << "Enter student's name:" ;  
-  scanf("%s", name);
+//  scanf("%s", name);
+  fgets(name, sizeof(name), stdin);
   cout << "\nPlease enter student ID: ";
   scanf("%s", id);
-  
-
   cout << "Enter up to 10 student's scores (0-100) (if done, enter -1 to stop): ";  
   cout << endl;
   for (int i = 0; i< 10; i++)
