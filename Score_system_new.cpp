@@ -4,7 +4,8 @@ using namespace std;
 
 //This program gets up to 10 scores from a students, calculates the average and final grade
 
-
+// NAME: TORI OVERHOLTZER
+// STUDENT ID: OVER3363
 
 int main()
 {
