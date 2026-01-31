@@ -23,8 +23,26 @@ int main()
   cout << "\n---------------------------------------\n";
   cout << "Welcome to the scoring system!" <<endl;
   cout << "Enter student's name:" ;  
-//  scanf("%s", name);
-  fgets(name, sizeof(name), stdin);
+//  scanf("%s", name); 
+  if(fgets(name, sizeof(name), stdin)){
+    int flag_newline = 0;
+    // Finds NewLine in String to determine if Fgets was truncated or not
+    // If newline is found fgets didn't overflow or truncate
+    for(int i = 0; name[i] !='\0'; i++){
+      if (name[i] == '\n'){
+        flag_newline = 1;
+        break;
+      }
+    }
+    // If newLine isn't found in string, fgets overflowed and was truncated. 
+    // The buffer needs flushed for scanf to work properly 
+    // scanf will use whats already in the buffer as input and skip asking for id if buffer isnt cleared
+    if(!flag_newline){
+      int character;
+      // clears the rest of the line from stdin
+      while ((character = getchar()) != '\n' && character != EOF);
+    }
+  }
   cout << "\nPlease enter student ID: ";
   scanf("%s", id);
   cout << "Enter up to 10 student's scores (0-100) (if done, enter -1 to stop): ";  
