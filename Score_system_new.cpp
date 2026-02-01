@@ -85,8 +85,27 @@ int main()
 
   cout << "looks good? (Yes or No)";
   cin.ignore();
-  cin >> comments;  
-
+  //cin >> comments;  
+    
+  int k; // loop iteration / array index
+    int characterb; // holds character returned by getchar()  
+    // Reads characters from input until buffer size is full (including a position for null terminator), 
+    // end of file is reached or a new line is encountered
+    // (sizeof(comments))-1 ensures last array position for null termination 
+    // type cast characterb from int to char to go into comments character array but also handle EOF symbol
+    for( k = 0; k < (sizeof(comments))-1; k++){
+      characterb = getchar(); //reads character
+      if(characterb==EOF || characterb=='\n'){
+        break; //stops if new line or end of file is encountered
+      }
+      comments[k] = (char)characterb; // stores the character into string/array
+    }
+    comments[k] ='\0'; //manually adds null character to end of string/array   
+    // clear the buffer of any left over characters 
+    // important if the user typed more characters than sizeof(comments) or if the loop stopped before reading new line
+    if(characterb != '\n' && characterb != EOF){
+      while((characterb=getchar()) != '\n' && characterb != EOF);
+    }
   cout << "Comments - Looks good? - " << comments << endl << endl;
   cout << "Student name: " << name << endl;
   cout << "Student ID: " << id <<endl;
