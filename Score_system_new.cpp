@@ -2,10 +2,13 @@
 #include <stdio.h>
 using namespace std;
 
-//This program gets up to 10 scores from a students, calculates the average and final grade
-
 // NAME: TORI OVERHOLTZER
 // STUDENT ID: OVER3363
+// University of Idaho 
+// CYB2200 Secure Coding and Analysis  
+// LAB 1 INPUT VALIDATION 
+
+//This program gets up to 10 scores from a students, calculates the average and final grade
 
 int main()
 {
@@ -36,15 +39,41 @@ int main()
     }
     // If newLine isn't found in string, fgets overflowed and was truncated. 
     // The buffer needs flushed for scanf to work properly 
-    // scanf will use whats already in the buffer as input and skip asking for id if buffer isnt cleared
+    // scanf will use whats already in the buffer as input and skip asking or id if buffer isnt cleared
     if(!flag_newline){
       int character;
       // clears the rest of the line from stdin
       while ((character = getchar()) != '\n' && character != EOF);
     }
   }
+  
+//  cout << "\nPlease enter student ID: ";
+//  scanf("%s", id);
+//use getchar for id length check validation probably
+int characterc; //holds character returned by getchar
+int z; //loop iteration/ id array index
+int flag_outofbounds; //flag to determine if more than 9 characters are entered for student ID
+do{
+  flag_outofbounds = 0;
   cout << "\nPlease enter student ID: ";
-  scanf("%s", id);
+  // (sizeof(id))-2 ensures there are only 9 characters read to the id array allocated at size 12 and null is accounted for at end of array 
+  for (z = 0; z < (sizeof(id))-2; z++){
+    characterc = getchar(); // reads characters
+    if(characterc == EOF || characterc == '\n'){
+      break; // stops if new line or ned of file is encountered
+    }
+    id[z]=(char)characterc; // stores the character into id array
+  }
+  id[z]='\0'; // manually adds the null character at end of id array
+  //if input is greater than 9 characters, the 10th character wont be a newline
+  if(characterc != '\n' && characterc != EOF){
+    printf("Error: Invalid Student ID. Re-enter Student ID.\n");
+    flag_outofbounds=1;
+    //clears left over characters
+    while((characterc=getchar())!='\n' && characterc!=EOF);
+  }
+} while (flag_outofbounds);
+
   cout << "Enter up to 10 student's scores (0-100) (if done, enter -1 to stop): ";  
   cout << endl;
   for (int i = 0; i< 10; i++)
