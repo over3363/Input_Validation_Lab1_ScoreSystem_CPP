@@ -27,6 +27,15 @@ int main()
   cout << "Welcome to the scoring system!" <<endl;
   cout << "Enter student's name:" ;  
 //  scanf("%s", name); 
+/* TEMPORARY INPUT BUFFER ISSUE:
+Originally, when the name string was captured using scanf(), when a user entered 200 characters it would cause a buffer overflow and many variables throughout the program would be overwritten. 
+When fgets was implemented as fgets(name, sizeof(name),stdin) if the user entered 200 characters, fgets would store 99 characters from user input adding the null terminator to the 100th array index, truncating the string stored in the array.
+The remaining input would continue to remain in the buffer. 
+So, when the program next expected input (in this case a scanf call to get student ID) it already had input in the buffer and would skip asking the user for input because it was using what was already in the buffer. 
+The fix to this issue was to clear the buffer after using fgets(). 
+The buffer only needed cleared if fgets truncates the string, so by looking for the location of the new line character it was determined if the whole string was stored in the array. 
+If the string was truncated, like when the user entered 200 characters but the array can only hold 100 characters, combining a while loop and getchar could be used to continue processing characters until reaching the expected newline character or running out of input (EOF).
+This clears out the buffer so the next set of inputs behave as expected. */
   if(fgets(name, sizeof(name), stdin)){
     int flag_newline = 0;
     // Finds NewLine in String to determine if Fgets was truncated or not
@@ -39,14 +48,16 @@ int main()
     }
     // If newLine isn't found in string, fgets overflowed and was truncated. 
     // The buffer needs flushed for scanf to work properly 
-    // scanf will use whats already in the buffer as input and skip asking or id if buffer isnt cleared
+    // scanf will use whats already in the buffer as input and skip asking for user input or id if buffer isnt cleared
     if(!flag_newline){
       int character;
       // clears the rest of the line from stdin
       while ((character = getchar()) != '\n' && character != EOF);
     }
   }
-  
+
+/* END OF CODE SECTION FOR TEMPORARY INPUT BUFFER ISSUE FIX */  
+
 //  cout << "\nPlease enter student ID: ";
 //  scanf("%s", id);
 //use getchar for id length check validation probably
